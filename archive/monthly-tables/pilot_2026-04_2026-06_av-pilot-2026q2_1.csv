@@ -1,0 +1,5 @@
+# AV Pilot 2026Q2/Waymo/Driverless Pilot (Public)/PSG0038152_2026_08_AV_Month_Part0-Pilot.csv
+TCPID,Year,Month,TotalTrips,TotalWaiting,TotalVMTPeriod1,TotalVMTPeriod2,TotalVMTPeriod3,TotalVMTZEV,TotalPassengersCarried,TotalPMT,TotalWAVsAvail,TotalWAVsRequested,TotalWAVsDeclinedUnavail,TotalWAVsFulfilled
+PSG0038152,2026,4,"4,691","1,817","10,836.99","6,589.88","33,771.51","51,198.38","6,508","45,538.73",0,0,0,0
+PSG0038152,2026,5,"6,493","5,462","55,253.78","10,104.92","36,845.90","102,204.60","9,243","49,764.00",0,0,0,0
+PSG0038152,2026,6,"22,879","38,586","534,631.89","35,387.20","90,857.59","660,876.68","37,982","148,819.59",0,0,0,0

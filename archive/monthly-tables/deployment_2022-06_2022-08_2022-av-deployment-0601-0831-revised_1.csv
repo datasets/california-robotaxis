@@ -1,0 +1,5 @@
+# 2022 AV Deployment - 0601 0831 (revised)/Cruise/PSG0039080_202210_AV_Month_Part0.csv
+TCPID,Year,Month,TotalTrips,TotalWaiting,TotalVMTPeriod1,TotalVMTPeriod2,TotalVMTPeriod3,TotalVMTZEV,TotalPassengersCarried,TotalPMT,TotalWAVsAvail,TotalWAVsRequested,TotalWAVsDeclinedUnavail,TotalWAVsFulfilled
+PSG0039080,2022,6,84,63.77,727.44,72.76,152.41,952.62,145,273.45,0,0,0,0
+PSG0039080,2022,7,224,110.57,1226.79,227.61,631.26,2085.67,418,1174.54,0,1,0,0
+PSG0039080,2022,8,416,189.68,2122.3,565.09,1023.14,3710.54,728,1977.24,0,0,0,0

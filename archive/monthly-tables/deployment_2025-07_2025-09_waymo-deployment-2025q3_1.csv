@@ -1,0 +1,5 @@
+# Waymo Deployment 2025Q3/2025-11_Driverless-Deployment Public/PSG0038152_2025_11_AV_Month_Level-Deployment.csv
+TCPID,Year,Month,TotalTrips,TotalWaiting,TotalVMTPeriod1,TotalVMTPeriod2,TotalVMTPeriod3,TotalVMTZEV,TotalPassengersCarried,TotalPMT,TotalWAVsAvail,TotalWAVsRequested,TotalWAVsDeclinedUnavail,TotalWAVsFulfilled
+PSG0038152,2025,7,"778,812","248,368","1,401,926.61","737,279.32","2,736,304.11","4,875,510.04","1,122,471","3,745,570.14",0,0,0,0
+PSG0038152,2025,8,"880,643","256,988","1,530,887.64","872,475.66","3,168,499.50","5,571,862.80","1,265,004","4,353,131.83",0,0,0,0
+PSG0038152,2025,9,"1,016,546","299,766","1,959,565.56","948,147.30","3,660,237.69","6,567,950.54","1,369,203","4,754,773.57",0,0,0,0

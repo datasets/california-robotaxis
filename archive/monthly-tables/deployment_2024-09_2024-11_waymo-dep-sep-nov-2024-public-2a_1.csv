@@ -1,0 +1,5 @@
+# Waymo Dep Sep-Nov 2024 Public_2/Waymo Dep Sep_Nov Driverless 2024 Public/PSG0038152_2025_02_(Sep_1-Nov_30)_AV_Month-Level_Part0.csv
+TCPID,Year,Month,TotalTrips,TotalWaiting,TotalVMTPeriod1,TotalVMTPeriod2,TotalVMTPeriod3,TotalVMTZEV,TotalPassengersCarried,TotalPMT,TotalWAVsAvail,TotalWAVsRequested,TotalWAVsDeclinedUnavail,TotalWAVsFulfilled
+PSG0038152,2024,9,"354,124","174,690","703,066.31","313,213.03","1,049,452.67","2,065,732.01","536,341","1,553,085.25",0,0,0,0
+PSG0038152,2024,10,"453,478","213,276","837,887.47","372,677.49","1,354,905.14","2,565,470.10","670,919","1,944,253.50",0,0,0,0
+PSG0038152,2024,11,"503,634","224,731","1,163,940.06","400,756.94","1,503,880.36","3,068,577.37","746,677","2,166,484.32",0,0,0,0

@@ -1,0 +1,497 @@
+{
+  "name": "california-robotaxis",
+  "title": "California Robotaxi Rides by Month and Company",
+  "description": "Robotaxis gave 1.5 million rides in California in September 2026, more than four times as many as two years earlier. Rides, passengers and miles for every month since March 2022, with figures for Waymo, Cruise and Zoox, from the companies' reports to the state regulator.",
+  "keywords": [
+    "robotaxi statistics",
+    "california robotaxi rides",
+    "waymo rides per month",
+    "waymo ridership california",
+    "driverless taxi data",
+    "self-driving taxi trips",
+    "cruise robotaxi rides",
+    "zoox rides",
+    "autonomous vehicle passenger miles",
+    "cpuc autonomous vehicle data"
+  ],
+  "licenses": [
+    {
+      "name": "other-pd",
+      "title": "Public domain (State of California conditions of use)",
+      "path": "https://www.cpuc.ca.gov/about-cpuc/conditions-of-use"
+    }
+  ],
+  "sources": [
+    {
+      "title": "California Public Utilities Commission (CPUC), Autonomous Vehicle Programs: Quarterly Reporting",
+      "path": "https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/autonomous-vehicle-programs/quarterly-reporting"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 130,
+    "gate": {
+      "resources": {
+        "rides-monthly": {
+          "key": "month",
+          "dateField": "month",
+          "maxKeyLoss": 0,
+          "minRows": 55
+        },
+        "rides-by-company": {
+          "key": [
+            "month",
+            "company",
+            "programme",
+            "safety_driver"
+          ],
+          "dateField": "month",
+          "maxKeyLoss": 0,
+          "minRows": 118
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "rides-monthly",
+      "path": "data/rides-monthly.csv",
+      "title": "Robotaxi rides in California each month since March 2022, all companies, fare-charging programme",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "First day of the month."
+          },
+          {
+            "name": "trips",
+            "type": "integer",
+            "description": "Completed trips. One trip can carry several passengers."
+          },
+          {
+            "name": "passengers",
+            "type": "integer",
+            "description": "Passengers carried, not counting company employees or contractors. The count per trip jumps in April 2026: see Caveats."
+          },
+          {
+            "name": "passenger_miles",
+            "type": "integer",
+            "description": "Passenger miles: one mile travelled by one passenger. Two people riding three miles together make six. Affected by the same jump as passengers."
+          },
+          {
+            "name": "passenger_km",
+            "type": "integer",
+            "description": "Passenger miles converted to kilometres (1.609344 km to the mile). Calculated by DataHub."
+          },
+          {
+            "name": "vehicle_miles",
+            "type": "integer",
+            "description": "Miles driven by the cars in passenger service, with or without a passenger."
+          },
+          {
+            "name": "vehicle_miles_with_passengers",
+            "type": "integer",
+            "description": "Miles driven by the cars between pick-up and drop-off. A mile counts once however many people are on board."
+          },
+          {
+            "name": "empty_miles_percent",
+            "type": "number",
+            "description": "Share of vehicle miles driven with no passenger on board: waiting for a request or on the way to a pick-up. Calculated by DataHub."
+          }
+        ]
+      }
+    },
+    {
+      "name": "rides-by-company",
+      "path": "data/rides-by-company.csv",
+      "title": "Robotaxi rides in California each month by company, programme and whether a safety driver was on board",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month",
+          "company",
+          "programme",
+          "safety_driver"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "First day of the month."
+          },
+          {
+            "name": "company",
+            "type": "string",
+            "description": "Company that ran the service."
+          },
+          {
+            "name": "programme",
+            "type": "string",
+            "description": "deployment: the state programme in which companies may charge fares, from March 2022. pilot: the testing programme, where rides must be free, from April 2025.",
+            "constraints": {
+              "enum": [
+                "deployment",
+                "pilot"
+              ]
+            }
+          },
+          {
+            "name": "safety_driver",
+            "type": "string",
+            "description": "yes if a safety driver was in the car, no if it ran without one.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "trips",
+            "type": "integer",
+            "description": "Completed trips. One trip can carry several passengers."
+          },
+          {
+            "name": "passengers",
+            "type": "integer",
+            "description": "Passengers carried, not counting company employees or contractors. The count per trip jumps in April 2026: see Caveats."
+          },
+          {
+            "name": "passenger_miles",
+            "type": "integer",
+            "description": "Passenger miles: one mile travelled by one passenger. Two people riding three miles together make six. Affected by the same jump as passengers."
+          },
+          {
+            "name": "passenger_km",
+            "type": "integer",
+            "description": "Passenger miles converted to kilometres (1.609344 km to the mile). Calculated by DataHub."
+          },
+          {
+            "name": "vehicle_miles",
+            "type": "integer",
+            "description": "Miles driven by the cars in passenger service, with or without a passenger: the sum of the next three columns. Blank if one of them is."
+          },
+          {
+            "name": "vehicle_miles_with_passengers",
+            "type": "integer",
+            "description": "Miles driven between pick-up and drop-off. A mile counts once however many people are on board."
+          },
+          {
+            "name": "vehicle_miles_to_pickup",
+            "type": "integer",
+            "description": "Miles driven empty from accepting a request to picking the passenger up."
+          },
+          {
+            "name": "vehicle_miles_between_trips",
+            "type": "integer",
+            "description": "Miles driven empty between a drop-off and the next request. Blank where the report has no figure."
+          },
+          {
+            "name": "waiting_hours",
+            "type": "integer",
+            "description": "Hours cars spent between ending one trip and accepting the next, summed over all cars. Blank where the report has no figure."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "rides",
+      "title": "Robotaxis gave 1.5 million rides in California in September 2026, more than four times as many as two years earlier",
+      "description": "Completed trips a month in the programme that lets companies charge fares. In August 2023 the state regulator let Waymo and Cruise charge for rides with no driver at any time of day in San Francisco.",
+      "resources": [
+        "rides-monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "toDate(datum.month)",
+            "as": "d"
+          },
+          {
+            "calculate": "toNumber(datum.trips) / 1000000",
+            "as": "v"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "d",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": "year",
+              "grid": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Trips a month, millions",
+                  "tickCount": 4,
+                  "format": ".1f"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    1.7
+                  ],
+                  "nice": false
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "trips",
+                  "type": "quantitative",
+                  "title": "Trips",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcyear(datum.d) == 2023 && utcmonth(datum.d) == 7"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "rule",
+                  "color": "#8b929d",
+                  "strokeDash": [
+                    4,
+                    4
+                  ]
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "right",
+                  "dx": -8,
+                  "baseline": "top",
+                  "color": "#6b7280",
+                  "fontSize": 12,
+                  "text": [
+                    "August 2023: paid rides with",
+                    "no driver allowed day and",
+                    "night in San Francisco"
+                  ],
+                  "y": 70,
+                  "lineHeight": 16
+                }
+              }
+            ]
+          },
+          {
+            "transform": [
+              {
+                "filter": "utcyear(datum.d) == 2026 && utcmonth(datum.d) == 8"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 50,
+                  "color": "#111827",
+                  "opacity": 1
+                },
+                "encoding": {
+                  "y": {
+                    "field": "v",
+                    "type": "quantitative"
+                  }
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": "right",
+                  "dx": -10,
+                  "dy": -4,
+                  "fontWeight": "bold",
+                  "fontSize": 13,
+                  "color": "#111827",
+                  "text": "1.5 million"
+                },
+                "encoding": {
+                  "y": {
+                    "field": "v",
+                    "type": "quantitative"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty-miles",
+      "title": "Almost half the miles robotaxis drove in California in September 2026 had no passenger on board",
+      "description": "Share of miles driven while waiting for a request or going to a pick-up. Starts in August 2023, when paid rides with no driver were allowed day and night in San Francisco.",
+      "resources": [
+        "rides-monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "calculate": "toDate(datum.month)",
+            "as": "d"
+          },
+          {
+            "calculate": "toNumber(datum.empty_miles_percent)",
+            "as": "v"
+          },
+          {
+            "filter": "datum.d >= utc(2023, 7, 1)"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "d",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": "year",
+              "grid": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Miles with no passenger, % of all miles",
+                  "tickCount": 4
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    70
+                  ],
+                  "nice": false
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Miles with no passenger, %",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "(utcyear(datum.d) == 2026 && utcmonth(datum.d) == 8) || (utcyear(datum.d) == 2023 && utcmonth(datum.d) == 7)"
+              },
+              {
+                "calculate": "format(datum.v, '.0f') + '%'",
+                "as": "label"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 50,
+                  "color": "#111827",
+                  "opacity": 1
+                },
+                "encoding": {
+                  "y": {
+                    "field": "v",
+                    "type": "quantitative"
+                  }
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "align": {
+                    "expr": "utcyear(datum.d) == 2023 ? 'left' : 'right'"
+                  },
+                  "dx": {
+                    "expr": "utcyear(datum.d) == 2023 ? 10 : 0"
+                  },
+                  "dy": {
+                    "expr": "utcyear(datum.d) == 2023 ? 0 : -14"
+                  },
+                  "fontWeight": "bold",
+                  "fontSize": 13,
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "y": {
+                    "field": "v",
+                    "type": "quantitative"
+                  },
+                  "text": {
+                    "field": "label",
+                    "type": "nominal"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# AV Pilot 2026Q1/Waymo/Drivered Pilot/PSG0038152_2026_05_AV_Month_Part0.csv
+TCPID,Year,Month,TotalTrips,TotalWaiting,TotalVMTPeriod1,TotalVMTPeriod2,TotalVMTPeriod3,TotalVMTZEV,TotalPassengersCarried,TotalPMT,TotalWAVsAvail,TotalWAVsRequested,TotalWAVsDeclinedUnavail,TotalWAVsFulfilled
+PSG0038152,2026,1,350,"1,397","14,017.92","1,306.70","1,936.72","17,261.34",575,"3,188.46",0,0,0,0
+PSG0038152,2026,2,263,909,"10,922.46","1,325.27","1,832.50","14,080.22",390,"2,706.08",0,0,0,0
+PSG0038152,2026,3,4,,,25.85,53.6,79.45,6,90.82,0,0,0,0

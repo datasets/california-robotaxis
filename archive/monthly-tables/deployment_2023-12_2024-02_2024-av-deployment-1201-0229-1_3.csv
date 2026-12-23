@@ -1,0 +1,5 @@
+# 2024 AV Deployment - 1201 0229/Waymo/Driverless Deployment/PSG0038152_2024_04_AV_Month-Level_Part0.csv
+TCPID,Year,Month,TotalTrips,TotalWaiting,TotalVMTPeriod1,TotalVMTPeriod2,TotalVMTPeriod3,TotalVMTZEV,TotalPassengersCarried,TotalPMT,TotalWAVsAvail,TotalWAVsRequested,TotalWAVsDeclinedUnavail,TotalWAVsFulfilled
+PSG0038152,2023,12,"72,595","44,540",130595.95,81280.37,196684.17,408560.49,"99,400",262946.31,0,0,0,0
+PSG0038152,2024,1,"77,242","49,512",137020.95,82921.72,206864.95,426807.62,"98,240",258334.47,0,0,0,0
+PSG0038152,2024,2,"74,233","39,799","118,307.37","87,047.73","205,952.33","411,307.43","94,672","258,744.87",0,0,0,0
