@@ -26,7 +26,7 @@ HEADER = ['TotalTrips', 'TotalWaiting', 'TotalVMTPeriod1', 'TotalVMTPeriod2', 'T
           'TotalPassengersCarried', 'TotalPMT']
 CARRIERS = {'PSG0038152': 'Waymo', 'PSG0039080': 'Cruise', '0038380-P': 'Zoox', 'PSG0038380': 'Zoox', '0038380': 'Zoox'}
 LEDGER_FIELDS = ['programme', 'period', 'url', 'size_bytes', 'last_modified', 'sha256', 'retrieved', 'monthly_tables']
-# Pilot reports before April 2025 give totals per vehicle and quarter, not per month.
+# Pilot reports before April 2025 give monthly miles and passengers at most, never monthly trips.
 PILOT_FROM = 2025, 4
 MONTHS = 'January February March April May June July August September October November December'.split()
 

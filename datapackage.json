@@ -1,7 +1,7 @@
 {
   "name": "california-robotaxis",
   "title": "California Robotaxi Rides by Month and Company",
-  "description": "Robotaxis gave 1.5 million rides in California in September 2026, more than four times as many as two years earlier. Rides, passengers and miles for every month since March 2022, with figures for Waymo, Cruise and Zoox, from the companies' reports to the state regulator.",
+  "description": "Robotaxis gave 1.5 million rides in California in September 2026, more than four times as many as two years earlier. Rides, passengers and miles every month since March 2022 in the state's paid-ride programme, with figures for Waymo, Cruise and Zoox.",
   "keywords": [
     "robotaxi statistics",
     "california robotaxi rides",
@@ -209,7 +209,7 @@
     {
       "name": "rides",
       "title": "Robotaxis gave 1.5 million rides in California in September 2026, more than four times as many as two years earlier",
-      "description": "Completed trips a month in the programme that lets companies charge fares. In August 2023 the state regulator let Waymo and Cruise charge for rides with no driver at any time of day in San Francisco.",
+      "description": "Completed trips a month in the programme that lets companies charge fares. Free test rides, which were most rides in mid-2023, are not counted.",
       "resources": [
         "rides-monthly"
       ],
