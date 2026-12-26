@@ -299,15 +299,16 @@
               {
                 "mark": {
                   "type": "text",
-                  "align": "right",
-                  "dx": -8,
+                  "align": "left",
+                  "dx": 8,
                   "baseline": "top",
                   "color": "#6b7280",
                   "fontSize": 12,
                   "text": [
-                    "August 2023: paid rides with",
-                    "no driver allowed day and",
-                    "night in San Francisco"
+                    "August 2023: paid",
+                    "rides with no driver",
+                    "allowed day and night",
+                    "in San Francisco"
                   ],
                   "y": 70,
                   "lineHeight": 16
